@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The least permitted difference between the output dimension and half the input dimension is three. Natural subtraction in the subsequent exponents is therefore exact.",
+      "clause": "admissible-dimensions",
+      "conclusion": "Every admissible pair is covered by the following nonexistence assertion, allowing independently varying dimensions.",
+      "definitions": "The input and output are finite coordinate vector spaces over the field with two elements, represented using finite index types and ZMod 2.",
+      "dependencies": "The expressions use ordinary natural arithmetic, finite index types and the binary modular field from Mathlib.",
+      "hypotheses": "Evenness applies to the input dimension. Adding six to the input dimension gives the equivalent inequality with twice the output dimension.",
+      "nonvacuity": "Input dimension two and output dimension four satisfy both hypotheses. Constant maps and other affine maps exist on these spaces.",
+      "quantifiers": "Both dimensions are arbitrary natural numbers, universally quantified before the question about the existence of the map.",
+      "scope_and_credit": "Open Problem Four in Section Six on page fourteen of the four authors’ May 2026 version states this exact dimension condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With zero-dimensional input the sums are empty and the map is constant. Zero coefficient families accommodate affine and constant maps.",
+      "clause": "quadraticity",
+      "conclusion": "The permitted maps are exactly those whose coordinates are Boolean polynomials of degree at most two. Combining their scalar coefficients into vectors gives the displayed expansion.",
+      "definitions": "The vector polynomial contains a constant, individual coordinate monomials and each squarefree product of two different coordinates. Squares reduce to linear terms over the binary field.",
+      "dependencies": "Finite sums use pointwise addition and the binary scalar action on output vectors. The order test enumerates each distinct coordinate pair once.",
+      "hypotheses": "The source definition on page one permits a quadratic form plus an affine function in each scalar component. Coordinatewise degree at most two is equivalent since the individual coordinates are themselves components.",
+      "nonvacuity": "Choosing zero vectors for all coefficients gives the zero map, which meets the degree condition.",
+      "quantifiers": "There is one constant output vector and a family of linear and pairwise quadratic coefficient vectors whose polynomial represents the map for every input vector.",
+      "scope_and_credit": "The paragraph following Definition One dot Two on page one gives the authors’ general definition of quadratic vectorial functions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero output index gives the constant zero component and is excluded in the final count. An empty dot product is zero.",
+      "clause": "component-dot-product",
+      "conclusion": "The component calculation in the Walsh transform uses the source dot product with the output dimension, and the frequency pairing uses the input dimension.",
+      "definitions": "The usual binary dot product is the finite sum of corresponding coordinate products in the field with two elements. Its application to the output index and map value defines the component function.",
+      "dependencies": "The definition uses finite sums and field multiplication in ZMod 2, as in the source definition of the binary dot product.",
+      "hypotheses": "The component is defined for all output indices and every input vector. Distinct output indices need not yield distinct scalar functions.",
+      "nonvacuity": "Standard output coordinate vectors select individual scalar coordinates, giving the component functions that determine coordinatewise quadraticity.",
+      "quantifiers": "Every output vector indexes a scalar component. The dot product definition accepts any coordinate dimension and any two vectors of that dimension.",
+      "scope_and_credit": "The authors define the scalar component functions and the trivial component just before Definition One dot Two on page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero input dimension there is exactly one input vector and the transform is a single sign. For general input the signs may cancel to zero.",
+      "clause": "walsh-transform",
+      "conclusion": "The Lean signed integer sum equals the unnormalized Walsh coefficient as defined in the source at the same index and frequency.",
+      "definitions": "The exponent is a binary scalar. The summand is positive one for the zero field element and negative one for the other field element. The sum is taken in the integers.",
+      "dependencies": "The transform uses the binary dot product, the finite enumeration of input vectors, and addition in the integers.",
+      "hypotheses": "The output dot product gives the component and the input dot product gives the frequency pairing. Both take values in the binary field.",
+      "nonvacuity": "For the zero map and zero frequency every signed summand is positive, supplying a definite coefficient on every admissible input space.",
+      "quantifiers": "For each map, output index and input frequency the finite summation enumerates every input vector exactly once.",
+      "scope_and_credit": "Definition One dot Two on page one defines exactly this transform for general vectorial Boolean functions of possibly unequal dimensions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial zero output index is excluded regardless of its Walsh values. Every component is bent when the input dimension is zero, giving count zero.",
+      "clause": "nontrivial-nonbent-count",
+      "conclusion": "The finite subtype cardinality is the number of nontrivial non-bent output indices, as in the definition of the set on page eight.",
+      "definitions": "Integer natural absolute value is the absolute Walsh coefficient. For even input dimension the amplitude criterion for a quadratic component agrees with equality at every frequency by the source’s spectrum description and Parseval identity.",
+      "dependencies": "This uses the Walsh definition, even input dimension, the page-one amplitude description and the page-eight component index set definition.",
+      "hypotheses": "The counted indices are nonzero. Distinct indices are counted separately even when their component functions agree.",
+      "nonvacuity": "For positive even input dimension the zero map has Walsh coefficient zero at each nonzero frequency, making every nonzero output index non-bent.",
+      "quantifiers": "Bentness quantifies every input frequency. Failure of bentness requires at least one frequency at which the equality fails for the given output index.",
+      "scope_and_credit": "Pages one and two define amplitude and bentness. Section Three on page eight defines the counted set by nonzero output indices and failure of bentness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The dimension conditions ensure all three exponents are nonnegative and the final subtraction of one is exact. At input dimension zero the requested count is positive while the actual count is zero.",
+      "clause": "exact-equality-negative-answer",
+      "conclusion": "Exact equality is within the existential statement. The entire existence claim is negated, which agrees with the explicit negative answer selected in the frozen manuscript.",
+      "definitions": "The count is the subtype cardinality just described. The exact right side is the sum of three powers of two with the output dimension minus half the input dimension, that exponent minus two, and that exponent minus three, followed by subtraction of one.",
+      "dependencies": "Quadraticity and the Walsh count definitions form the target. Theorem Three dot Seven establishes the motivating lower bound. A nonattainment proof remains a separate obligation.",
+      "hypotheses": "The original question requires quadraticity, even input dimension and the dimension inequality. It applies to all quadratic maps. For positive admissible input dimension the requested count exceeds the maximum-bent count.",
+      "nonvacuity": "Input dimension two and output dimension four are admissible and the specified exact count is ten among fifteen nonzero output indices. This is a substantive equality-attainment question.",
+      "quantifiers": "The target asserts nonexistence for every arbitrary admissible pair of dimensions. A proof establishes the negative answer uniformly. A classical disproof yields an admissible realization.",
+      "scope_and_credit": "Open Problem Four on page fourteen asks for equality in the bound of Theorem Three dot Seven on page nine. The paper expressly states that the authors know no equality example.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a1c9ca4c7cc4e2c56c1c70a71d3cc8faf0c4d63fb5d1e837262af177d3aa44af",
+  "repository": "lean4human/L4H-20261211-054705-61E6-QuadraticMapsAttainingTheNonBentComponentBound",
+  "reviewer_operation": "site-review-1-hcVPM0f5tExpa2wfyrkJ1eOy6IR1eAqcXyuQ4j09E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The reviewer independently checked the fourth open question on page fourteen of the pinned third version, the preceding explanation, Theorem Three dot Seven on page nine, Definition One dot Two and the quadratic and bent component definitions on pages one and two, and the indexed nontrivial non-bent component set on page eight. The six clauses cover all admissible dimensions, quadraticity, scalar components, the unnormalized integer Walsh transform, the nonzero non-bent count and the exact requested equality with the negative answer explicitly chosen in the frozen manuscript. There is no APN, square-map or extra maximum-bent hypothesis in the original question. The decoded English and Chinese statements and assumptions match the mathematics of the frozen target. The existing eight-dimensional partition problem has a separate original question. Formal proof of the negative answer still requires a matching verified declaration.",
+  "source_digest": "d46af804e22d04168a0a23cedd0777cb905feb4060984c3dd381947a57000d8d",
+  "target_id": "proposition"
+}
