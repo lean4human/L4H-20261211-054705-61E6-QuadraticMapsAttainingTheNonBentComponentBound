@@ -24,6 +24,30 @@
           "value": "原题询问未使弯曲分量数达到最大值的二次映射能否达到文中的下界。目标对所有满足条件的输入和输出维数给出否定答案。"
         }
       },
+      "review": {
+        "boundary_cases": "The dimension inequality ensures the smallest exponent is nonnegative. Zero-dimensional input produces only bent components while the requested count is positive. Zero output dimension is ruled out by the inequality.",
+        "correspondence": {
+          "conclusion": "For each admissible pair the target asserts that no such quadratic map has the exact count specified in the fourth open question. This is the negative polarity expressly chosen in the frozen manuscript.",
+          "correspondence": "The vector polynomial expansion captures the component definition of quadraticity. Binary dot products give the component and frequency terms. An integer finite sum gives the signed Walsh coefficient. The counted subtype imposes a nonzero index and failure of bentness.",
+          "definitions": "The binary coordinate spaces, scalar components, Walsh coefficients, Boolean degree at most two and bentness agree with pages one and two. The count agrees with the nonzero output index set on page eight.",
+          "hypotheses": "The input dimension is even and at least six less than twice the output dimension. Both dimensions are arbitrary natural numbers. The map is quadratic, with affine terms allowed and independently varying input and output dimensions.",
+          "reviewer": "site-review-1-hcVPM0f5tExpa2wfyrkJ1eOy6IR1eAqcXyuQ4j09E",
+          "scope": "The fourth open question concerns general quadratic maps in the stated dimension range. The existing eight-dimensional quadratic APN partition problem is a separate question with additional requirements.",
+          "source_statement": "Page fourteen, Section Six, Open Problem Four of the May 17, 2026 third version asks for existence of a quadratic map having a specified exact count of nontrivial non-bent components. The authors state just before this question that they know no equality example."
+        },
+        "dependencies": "The frozen file imports Mathlib and defines one proposition using finite sums, binary modular coordinates and finite cardinality. The lower-bound theorem motivates the question. A formal proof of the negative answer requires separate proof evidence.",
+        "domains": "Natural dimensions index finite binary coordinate spaces. The coefficients lie in the output space, dot products in the field with two elements, Walsh values in the integers and component counts in the natural numbers.",
+        "evidence": {
+          "audit_sha256": "65e4b77366acc1a35b36e3840cc7cb77f3d5079726c31f8d15a5fa4dcafc84cb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a1c9ca4c7cc4e2c56c1c70a71d3cc8faf0c4d63fb5d1e837262af177d3aa44af"
+        },
+        "nonvacuity": "Dimensions two and four meet both conditions. Affine maps satisfy the polynomial condition. The exceptional requested count in that case is ten among fifteen nonzero indices.",
+        "preparer": "site-publication-ec7828ed94a09529a2ec105e3d1a726b8da17438",
+        "reviewer": "site-review-1-hcVPM0f5tExpa2wfyrkJ1eOy6IR1eAqcXyuQ4j09E",
+        "source_sha256": "d46af804e22d04168a0a23cedd0777cb905feb4060984c3dd381947a57000d8d",
+        "target_digest": "e9861f48ed031b320dee4b33c49d213b5a7d47222d1e45e6db76ffceb0f033f4"
+      },
       "source": {
         "authors": [
           "Sophie Hannah Bénéteau",
@@ -37,7 +61,7 @@
         "revision": "ec7828ed94a09529a2ec105e3d1a726b8da17438",
         "sha256": "d46af804e22d04168a0a23cedd0777cb905feb4060984c3dd381947a57000d8d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e9861f48ed031b320dee4b33c49d213b5a7d47222d1e45e6db76ffceb0f033f4"
     }
   }
