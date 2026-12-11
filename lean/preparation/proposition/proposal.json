@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ and $m$ be dimensions with $n$ even and $n\\le 2m-6$. Does there exist a quadratic map $F\\colon\\mathbb F_2^n\\to\\mathbb F_2^m$",
+      "id": "admissible-dimensions",
+      "lean_fragment": "∀ n m : ℕ, Even n → n + 6 ≤ 2 * m →\n    let X := Fin n → ZMod 2\n    let Y := Fin m → ZMod 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A map is quadratic when each coordinate has Boolean degree at most two, so affine terms are allowed.",
+      "id": "quadraticity",
+      "lean_fragment": "(∃ (c : Y) (l : Fin n → Y) (q : Fin n → Fin n → Y),\n        ∀ x : X, F x =\n          c + Finset.univ.sum (fun i : Fin n => x i • l i) +\n            Finset.univ.sum (fun i : Fin n =>\n              Finset.univ.sum (fun j : Fin n =>\n                if i < j then (x i * x j) • q i j else 0)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $b\\in\\mathbb F_2^m$, write $F_b(x)=\\langle b,F(x)\\rangle$, with the usual binary dot product.",
+      "id": "component-dot-product",
+      "lean_fragment": "let dot (d : ℕ) (u v : Fin d → ZMod 2) : ZMod 2 :=\n      Finset.univ.sum (fun i : Fin d => u i * v i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define\n$$\nW_F(b,a)=\\sum_{x\\in\\mathbb F_2^n}(-1)^{F_b(x)+\\langle x,a\\rangle}\n\\qquad(a\\in\\mathbb F_2^n).\n$$",
+      "id": "walsh-transform",
+      "lean_fragment": "let walsh (F : X → Y) (b : Y) (a : X) : ℤ :=\n      Finset.univ.sum (fun x : X =>\n        if dot m b (F x) + dot n x a = 0 then (1 : ℤ) else -1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The component indexed by $b$ is bent when $|W_F(b,a)|=2^{n/2}$ for every $a$. Count the indices $b\\ne 0$ for which this equality fails for at least one $a$.",
+      "id": "nontrivial-nonbent-count",
+      "lean_fragment": "Nat.card { b : Y // b ≠ 0 ∧ ∃ a : X, (walsh F b a).natAbs ≠ 2 ^ (n / 2) }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a quadratic map $F\\colon\\mathbb F_2^n\\to\\mathbb F_2^m$ for which the number of nontrivial non-bent components is exactly\n$$\n2^{m-n/2}+2^{m-n/2-2}+2^{m-n/2-3}-1\\,?\n$$\nThe Lean target expresses the negative answer for every admissible pair of dimensions.",
+      "id": "exact-equality-negative-answer",
+      "lean_fragment": "¬ ∃ F : X → Y,\n      (∃ (c : Y) (l : Fin n → Y) (q : Fin n → Fin n → Y),\n        ∀ x : X, F x =\n          c + Finset.univ.sum (fun i : Fin n => x i • l i) +\n            Finset.univ.sum (fun i : Fin n =>\n              Finset.univ.sum (fun j : Fin n =>\n                if i < j then (x i * x j) • q i j else 0))) ∧\n      Nat.card { b : Y // b ≠ 0 ∧ ∃ a : X, (walsh F b a).natAbs ≠ 2 ^ (n / 2) } =\n        2 ^ (m - n / 2) + 2 ^ (m - n / 2 - 2) + 2 ^ (m - n / 2 - 3) - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ec7828ed94a09529a2ec105e3d1a726b8da17438",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition formulates the negative answer uniformly over the admissible dimensions. It counts nonzero output indices using the absolute Walsh values and expresses quadraticity by constant, linear and pairwise quadratic terms. The negative answer remains subject to formal proof verification.",
+      "credit": "Sophie Hannah Bénéteau, Nicolas Goluboff, Lukas Kölsch and Divyesh Vaghasiya pose the question in Open Problem Four of the third version of On the Walsh spectra of quadratic APN functions, dated May 17, 2026. They establish the motivating lower bound in Theorem Three dot Seven.",
+      "motivation": "The authors obtained a sharper lower bound on the number of nontrivial non-bent components of quadratic maps outside the maximum-bent case. Their fourth open problem asks whether the bound can be attained in the stated dimension range.",
+      "statement": "Let $n$ and $m$ be dimensions with $n$ even and $n\\le 2m-6$. Does there exist a quadratic map $F\\colon\\mathbb F_2^n\\to\\mathbb F_2^m$ for which the number of nontrivial non-bent components is exactly\n$$\n2^{m-n/2}+2^{m-n/2-2}+2^{m-n/2-3}-1\\,?\n$$\nThe Lean target expresses the negative answer for every admissible pair of dimensions.",
+      "title": "Equality in the non-bent component bound for quadratic maps"
+    },
+    "zh": {
+      "contribution": "登记命题对所有允许的维数组合统一表达否定答案。它按非零输出索引计数，用沃尔什系数的绝对值判定弯曲性，并用常数项、线性项和不同坐标的二次乘积项表达二次映射条件。该否定答案尚待形式化验证。",
+      "credit": "Sophie Hannah Bénéteau、Nicolas Goluboff、Lukas Kölsch 和 Divyesh Vaghasiya 在二〇二六年五月十七日发布的论文第三版第十四页提出第四个开放问题，并在第九页第三节第七个编号条目的定理中证明了所问下界。",
+      "motivation": "作者证明了未使弯曲分量数达到最大值的二次映射满足一个更强的非平凡非弯曲分量数下界。第四个开放问题询问，在所给偶数输入维数和输出维数条件下，这个下界能否达到。",
+      "statement": "设输入维数 $n$ 为偶数，输出维数 $m$ 满足 $n\\le 2m-6$。二次映射 $F\\colon\\mathbb F_2^n\\to\\mathbb F_2^m$ 的非平凡非弯曲分量数能否恰好等于下式？\n$$\n2^{m-n/2}+2^{m-n/2-2}+2^{m-n/2-3}-1\n$$\nLean 目标断言对每一组满足条件的维数，这样的映射均不存在。",
+      "title": "二次映射的非弯曲分量数下界能否达到"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-054705-61E6-QuadraticMapsAttainingTheNonBentComponentBound",
+  "review_scope": {
+    "boundary_cases": "The dimension inequality ensures the smallest exponent is nonnegative. Zero-dimensional input produces only bent components while the requested count is positive. Zero output dimension is ruled out by the inequality.",
+    "correspondence": {
+      "conclusion": "For each admissible pair the target asserts that no such quadratic map has the exact count specified in the fourth open question. This is the negative polarity expressly chosen in the frozen manuscript.",
+      "correspondence": "The vector polynomial expansion captures the component definition of quadraticity. Binary dot products give the component and frequency terms. An integer finite sum gives the signed Walsh coefficient. The counted subtype imposes a nonzero index and failure of bentness.",
+      "definitions": "The binary coordinate spaces, scalar components, Walsh coefficients, Boolean degree at most two and bentness agree with pages one and two. The count agrees with the nonzero output index set on page eight.",
+      "hypotheses": "The input dimension is even and at least six less than twice the output dimension. Both dimensions are arbitrary natural numbers. The map is quadratic, with affine terms allowed and independently varying input and output dimensions.",
+      "reviewer": "site-review-1-hcVPM0f5tExpa2wfyrkJ1eOy6IR1eAqcXyuQ4j09E",
+      "scope": "The fourth open question concerns general quadratic maps in the stated dimension range. The existing eight-dimensional quadratic APN partition problem is a separate question with additional requirements.",
+      "source_statement": "Page fourteen, Section Six, Open Problem Four of the May 17, 2026 third version asks for existence of a quadratic map having a specified exact count of nontrivial non-bent components. The authors state just before this question that they know no equality example."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines one proposition using finite sums, binary modular coordinates and finite cardinality. The lower-bound theorem motivates the question. A formal proof of the negative answer requires separate proof evidence.",
+    "domains": "Natural dimensions index finite binary coordinate spaces. The coefficients lie in the output space, dot products in the field with two elements, Walsh values in the integers and component counts in the natural numbers.",
+    "nonvacuity": "Dimensions two and four meet both conditions. Affine maps satisfy the polynomial condition. The exceptional requested count in that case is ten among fifteen nonzero indices.",
+    "preparer": "site-publication-ec7828ed94a09529a2ec105e3d1a726b8da17438",
+    "reviewer": "site-review-1-hcVPM0f5tExpa2wfyrkJ1eOy6IR1eAqcXyuQ4j09E",
+    "source_sha256": "d46af804e22d04168a0a23cedd0777cb905feb4060984c3dd381947a57000d8d",
+    "target_digest": "e9861f48ed031b320dee4b33c49d213b5a7d47222d1e45e6db76ffceb0f033f4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sophie Hannah Bénéteau",
+      "Nicolas Goluboff",
+      "Lukas Kölsch",
+      "Divyesh Vaghasiya"
+    ],
+    "locator": "Open Problem Four in Section Six on page fourteen.",
+    "path": "README.md",
+    "prior_credit": "Bénéteau, Goluboff, Kölsch and Vaghasiya posed the equality question and proved the lower bound that motivates it.",
+    "revision": "ec7828ed94a09529a2ec105e3d1a726b8da17438",
+    "sha256": "d46af804e22d04168a0a23cedd0777cb905feb4060984c3dd381947a57000d8d"
+  },
+  "source_digest": "d46af804e22d04168a0a23cedd0777cb905feb4060984c3dd381947a57000d8d",
+  "sources": {
+    "README.md": {
+      "sha256": "d46af804e22d04168a0a23cedd0777cb905feb4060984c3dd381947a57000d8d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n m : ℕ, Even n → n + 6 ≤ 2 * m →\n    let X := Fin n → ZMod 2\n    let Y := Fin m → ZMod 2\n    let dot (d : ℕ) (u v : Fin d → ZMod 2) : ZMod 2 :=\n      Finset.univ.sum (fun i : Fin d => u i * v i)\n    let walsh (F : X → Y) (b : Y) (a : X) : ℤ :=\n      Finset.univ.sum (fun x : X =>\n        if dot m b (F x) + dot n x a = 0 then (1 : ℤ) else -1)\n    ¬ ∃ F : X → Y,\n      (∃ (c : Y) (l : Fin n → Y) (q : Fin n → Fin n → Y),\n        ∀ x : X, F x =\n          c + Finset.univ.sum (fun i : Fin n => x i • l i) +\n            Finset.univ.sum (fun i : Fin n =>\n              Finset.univ.sum (fun j : Fin n =>\n                if i < j then (x i * x j) • q i j else 0))) ∧\n      Nat.card { b : Y // b ≠ 0 ∧ ∃ a : X, (walsh F b a).natAbs ≠ 2 ^ (n / 2) } =\n        2 ^ (m - n / 2) + 2 ^ (m - n / 2 - 2) + 2 ^ (m - n / 2 - 3) - 1\n",
+    "state": "preparing",
+    "target_digest": "e9861f48ed031b320dee4b33c49d213b5a7d47222d1e45e6db76ffceb0f033f4"
+  },
+  "target_id": "proposition"
+}
